@@ -1,55 +1,73 @@
 @include('guest.partials.navbar')
 
-<div class="container mt-5 mb-5" style="max-width:500px;">
-    <h1>Reset Password</h1>
-    <p>Silakan masukkan password baru untuk akun Navelle.</p>
+<link rel="stylesheet" href="{{ asset('assets-guest/css/navelle-auth.css') }}">
 
-    @if ($errors->any())
-        <div class="alert alert-danger">
-            @foreach ($errors->all() as $error)
-                <p class="mb-0">{{ $error }}</p>
-            @endforeach
-        </div>
-    @endif
+<div class="navelle-auth-page">
+    <div class="navelle-auth-card">
 
-    <form action="{{ route('password.update') }}" method="POST">
-        @csrf
+        <div class="navelle-auth-logo">Navelle</div>
+        <hr class="navelle-auth-divider">
 
-        <input type="hidden" name="token" value="{{ $token }}">
-        <input type="hidden" name="email" value="{{ $email }}">
+        <h2 class="navelle-auth-title">Reset Password</h2>
 
-        <div class="mb-3">
-            <label for="password" class="form-label">Password Baru</label>
-            <input
-                type="password"
-                id="password"
-                name="password"
-                class="form-control"
-                required
-            >
-        </div>
+        <p class="navelle-auth-description">
+            Silakan masukkan password baru untuk akun Navelle.
+        </p>
 
-        <div class="mb-3">
-            <label for="password_confirmation" class="form-label">
-                Konfirmasi Password Baru
-            </label>
-            <input
-                type="password"
-                id="password_confirmation"
-                name="password_confirmation"
-                class="form-control"
-                required
-            >
-        </div>
+        @if ($errors->any())
+            <div class="alert alert-danger navelle-auth-alert">
+                @foreach ($errors->all() as $error)
+                    <p class="mb-0">{{ $error }}</p>
+                @endforeach
+            </div>
+        @endif
 
-        <button type="submit" class="btn-navelle">
-            Simpan Password Baru
-        </button>
-    </form>
+        <form action="{{ route('password.update') }}" method="POST">
+            @csrf
 
-    <p class="mt-3">
-        <a href="{{ route('login') }}">Kembali ke Login</a>
-    </p>
+            <input type="hidden" name="token" value="{{ $token }}">
+            <input type="hidden" name="email" value="{{ $email }}">
+
+            <table class="navelle-auth-table">
+                <tr>
+                    <td>🔒</td>
+                    <td>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Password Baru"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>🔐</td>
+                    <td>
+                        <input
+                            type="password"
+                            id="password_confirmation"
+                            name="password_confirmation"
+                            placeholder="Konfirmasi Password Baru"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </td>
+                </tr>
+            </table>
+
+            <button type="submit" class="navelle-auth-button">
+                Simpan Password Baru
+            </button>
+        </form>
+
+        <p class="navelle-auth-link">
+            <a href="{{ route('login') }}">Kembali ke Login</a>
+        </p>
+
+    </div>
 </div>
 
 @include('guest.partials.footer')

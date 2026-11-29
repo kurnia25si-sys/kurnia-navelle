@@ -81,6 +81,10 @@ class AuthController extends Controller
             'role' => 'customer',
         ]);
 
+                Password::sendResetLink([
+            'email' => $user->email,
+        ]);
+
         Auth::login($user);
 
         $request->session()->regenerate();

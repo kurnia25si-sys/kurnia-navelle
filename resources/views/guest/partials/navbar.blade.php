@@ -11,11 +11,9 @@
                 ({{ ucfirst(auth()->user()->role) }})
             </span>
 
-            <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
+            <form action="{{ route('logout') }}" method="POST">
                 @csrf
-                <button type="submit" class="navelle-logout">
-                    Logout
-                </button>
+                <button type="submit" class="navelle-logout">Logout</button>
             </form>
         @else
             <a href="{{ route('login') }}">Login</a>
@@ -25,20 +23,28 @@
 </nav>
 
 <style>
+    .navelle-navbar,
+    .navelle-navbar * {
+        box-sizing: border-box;
+    }
+
     .navelle-navbar {
+        width: 100%;
+        min-height: 70px;
+        padding: 12px 6%;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        flex-wrap: wrap;
-        gap: 15px;
-        padding: 18px 6%;
-        background: #ffffff;
-        border-bottom: 1px solid #f5d5e1;
+        background: #fff;
+        border-bottom: 2px solid #f8c5dc;
+        box-shadow: 0 2px 10px rgba(200, 100, 145, .07);
+        font-family: Arial, sans-serif;
     }
 
     .navelle-brand {
-        color: #c46786;
-        font-size: 27px;
+        color: #d95796;
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 30px;
         font-weight: bold;
         text-decoration: none;
         letter-spacing: 1px;
@@ -47,47 +53,50 @@
     .navelle-nav-links {
         display: flex;
         align-items: center;
-        flex-wrap: wrap;
-        gap: 25px;
+        gap: 30px;
     }
 
-    .navelle-nav-links a {
-        color: #51454a;
-        font-size: 15px;
+    .navelle-nav-links a,
+    .navelle-logout {
+        color: #30394b;
+        font-size: 14px;
         text-decoration: none;
+        transition: .3s;
     }
 
-    .navelle-nav-links a:hover {
-        color: #c46786;
+    .navelle-nav-links a:hover,
+    .navelle-logout:hover {
+        color: #d95796;
     }
 
     .navelle-user {
-        color: #c46786;
+        color: #d95796;
         font-size: 14px;
-        font-weight: bold;
+        font-weight: 600;
+    }
+
+    .navelle-nav-links form {
+        margin: 0;
     }
 
     .navelle-logout {
+        padding: 0;
         border: none;
-        background: none;
-        color: #51454a;
-        font-size: 15px;
+        background: transparent;
         cursor: pointer;
     }
 
-    .navelle-logout:hover {
-        color: #c46786;
-    }
-
-    @media (max-width: 480px) {
+    @media (max-width: 576px) {
         .navelle-navbar {
             flex-direction: column;
-            align-items: flex-start;
+            gap: 12px;
+            padding: 15px 20px;
         }
 
         .navelle-nav-links {
+            justify-content: center;
             flex-wrap: wrap;
-            gap: 16px;
+            gap: 15px;
         }
     }
 </style>
