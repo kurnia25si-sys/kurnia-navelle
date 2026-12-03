@@ -73,19 +73,35 @@
 <div class="container detail-container">
     <div class="row align-items-center">
 
-        <div class="col-md-6 mb-4">
-            @if ($produk->gambar)
-                <img
-                    src="{{ asset('storage/' . $produk->gambar) }}"
-                    alt="{{ $produk->nama_produk }}"
-                    class="detail-image"
-                >
-            @else
-                <div class="detail-image d-flex align-items-center justify-content-center">
-                    Gambar produk belum tersedia
-                </div>
-            @endif
+       <div class="col-md-6 mb-4">
+
+    @if ($gambarProduk->count() > 0)
+
+        @foreach ($gambarProduk as $gambar)
+            <img
+                src="{{ asset('storage/' . $gambar->gambar) }}"
+                alt="{{ $produk->nama_produk }}"
+                class="detail-image mb-3"
+            >
+        @endforeach
+
+    @elseif ($produk->gambar)
+
+        <img
+            src="{{ asset('storage/' . $produk->gambar) }}"
+            alt="{{ $produk->nama_produk }}"
+            class="detail-image"
+        >
+
+    @else
+
+        <div class="detail-image d-flex align-items-center justify-content-center">
+            Gambar produk belum tersedia
         </div>
+
+    @endif
+
+</div>
 
         <div class="col-md-6 detail-info">
             <h2>{{ $produk->nama_produk }}</h2>

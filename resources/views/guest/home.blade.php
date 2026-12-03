@@ -52,6 +52,11 @@
         ({{ ucfirst(auth()->user()->role) }})
     </span>
 
+        <a href="{{ route('profile.edit') }}"
+       style="color:#ffffff; margin-left:20px;">
+        Profil Saya
+    </a>
+
     <form action="{{ route('logout') }}" method="POST"
           style="display:inline-block; margin-left:20px;">
         @csrf

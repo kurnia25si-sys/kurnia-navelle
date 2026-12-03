@@ -11,7 +11,7 @@ use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\UlasanProdukController;
 use App\Http\Controllers\BalasanUlasanController;
 use App\Http\Controllers\KeranjangController;
-
+use App\Http\Controllers\ProfileController;
 
 // Halaman utama Guest
 Route::get('/', function () {
@@ -72,6 +72,14 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
+// Pengaturan Foto Profil
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])
+        ->name('profile.edit');
+
+    Route::put('/profile', [ProfileController::class, 'update'])
+        ->name('profile.update');
+});
 
 // Registrasi Customer
 Route::get('/register', [AuthController::class, 'showRegister'])
@@ -146,6 +154,7 @@ Route::middleware(['auth', 'checkrole:customer'])->group(function () {
 });
 
 
+
 // Detail Produk
 Route::get('/detail-produk/{id}', function ($id) {
     $produk = DB::table('produk')
@@ -157,11 +166,16 @@ Route::get('/detail-produk/{id}', function ($id) {
         ->where('produk.id', $id)
         ->first();
 
-    if (!$produk) {
-        abort(404);
-    }
+    abort_if(!$produk, 404);
 
-    return view('guest.detail-produk', compact('produk'));
+    $gambarProduk = DB::table('gambar_produk')
+        ->where('produk_id', $id)
+        ->get();
+
+    return view(
+        'guest.detail-produk',
+        compact('produk', 'gambarProduk')
+    );
 })->name('produk.detail');
 
 

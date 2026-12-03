@@ -22,7 +22,11 @@
 @endif
 
 <div class="customer-card p-4" style="max-width:900px; margin:auto;">
-    <form action="{{ route('produk.update', $produk->id) }}" method="POST">
+    <form
+        action="{{ route('produk.update', $produk->id) }}"
+        method="POST"
+        enctype="multipart/form-data"
+    >
         @csrf
         @method('PUT')
 
@@ -42,7 +46,6 @@
             <label for="kategori_id" class="form-label">Kategori</label>
             <select name="kategori_id" id="kategori_id" class="form-control">
                 <option value="">-- Pilih Kategori --</option>
-
                 @foreach ($kategori as $item)
                     <option
                         value="{{ $item->id }}"
@@ -91,14 +94,24 @@
         </div>
 
         <div class="mb-4">
-            <label for="gambar" class="form-label">Nama File Gambar</label>
+            <label for="gambar_produk" class="form-label">
+                Tambah Gambar Produk
+            </label>
+
             <input
-                type="text"
-                name="gambar"
-                id="gambar"
+                type="file"
+                name="gambar_produk[]"
+                id="gambar_produk"
                 class="form-control"
-                value="{{ old('gambar', $produk->gambar) }}"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
             >
+
+            <small class="text-muted">
+                Pilih satu atau beberapa gambar baru.
+                Gambar sebelumnya tetap tersimpan.
+                Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB per gambar.
+            </small>
         </div>
 
         <button type="submit" class="btn-navelle">

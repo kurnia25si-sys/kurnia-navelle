@@ -10,6 +10,7 @@
                 {{ auth()->user()->name }}
                 ({{ ucfirst(auth()->user()->role) }})
             </span>
+            <a href="{{ route('profile.edit') }}">Profil Saya</a>
 
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
